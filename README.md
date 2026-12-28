@@ -1,0 +1,79 @@
+# REDSEA PROPERTY web app
+
+## Requirements
+
+- Node.js 22.5 or newer
+- PostgreSQL 13 or newer
+
+## Configure PostgreSQL
+
+Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connection URL.
+The server loads `.env` automatically.
+
+For hosted PostgreSQL, set `DATABASE_SSL=true` when TLS is required. Localhost connections
+always use SSL disabled. Do not commit credentials.
+
+For a dedicated local database, connect to the existing PostgreSQL server as the `postgres`
+role and run:
+
+```sql
+CREATE DATABASE redsea_property_db;
+```
+
+The database name is only created if it does not already exist. The server startup check
+runs `SELECT NOW()`, then creates or updates this project's tables in the configured database.
+The `.env` file is ignored by Git.
+
+## Property detail view credits
+
+Verified listing payments and optional Payment-page top-ups grant reusable view credits to
+the customer's account, calculated from the configured single-view fee. Opening a listing
+consumes one credit unless that listing is already unlocked within its configured access
+window. Balances and auditable deposit/consumption entries are stored in PostgreSQL; server
+startup migrates any remaining per-listing credits into the account-wide pool.
+Root listing controls support timed sessions in minutes or hours, configurable hour and
+week windows, and one-time views that close when the customer leaves. Paid-view thresholds
+and daily free-view limits are enforced against account usage.
+
+## Run
+
+```powershell
+npm install
+npm run build
+npm start
+```
+
+Use `npm start` for a configured database or `npm run start:local` to build then start.
+The server creates the PostgreSQL tables on startup and listens on port 4174 by default.
+
+## One-time SQLite migration
+
+The migration script is destructive to the destination database and requires explicit confirmation.
+Create the PostgreSQL schema first by starting the server once, then stop it. Ensure the SQLite
+source is the database you intend to migrate.
+
+```powershell
+$env:DATABASE_URL='postgresql://USER:PASSWORD@HOST:5432/DATABASE'
+$env:SQLITE_DATABASE_PATH='C:\absolute\path\to\source.sqlite'
+npm run migrate:sqlite
+```
+
+The script runs in a transaction, preserves source IDs, replaces destination application data,
+and resets PostgreSQL sequences. It does not create credentials or secrets.
+
+## Remaining SQLite files
+
+- `data/digitalasbeza.sqlite` is retained only as the existing source database for a one-time
+  import. It is ignored by Git and is not read by the application server.
+- `scripts/migrate-sqlite-to-postgres.mjs` is the only application-area file that imports
+  Node's built-in SQLite reader. It is migration-only and can be removed after the import.
+
+## Manual steps
+
+- Provision PostgreSQL and create a database/user.
+- Set `DATABASE_URL` and, for hosted TLS, `DATABASE_SSL=true`.
+- Back up the SQLite database before migration.
+- Run the migration once, then start the server.
+- Set `AI_SETTINGS_ENCRYPTION_KEY` before saving assistant API keys.
+- Change the initial root password after first login.
+- Remove the retained SQLite source file after confirming the PostgreSQL migration.
