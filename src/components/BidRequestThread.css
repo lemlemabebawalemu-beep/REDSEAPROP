@@ -1,0 +1,136 @@
+.bid-thread {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #e5ded7;
+  border-radius: 14px;
+  background: #fffdfa;
+}
+
+.bid-thread-messages {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.bid-thread-message {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f1ece7;
+  overflow-wrap: anywhere;
+}
+
+.bid-thread-message-customer {
+  justify-self: end;
+  background: #e4f0f3;
+}
+
+.bid-thread-message-heading,
+.bid-thread-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bid-thread-message-heading time,
+.bid-thread-form small {
+  color: #70665e;
+  font-size: 0.75rem;
+}
+
+.bid-thread-message p {
+  margin: 7px 0 0;
+  white-space: pre-wrap;
+}
+
+.bid-thread-message img,
+.bid-thread-message video {
+  display: block;
+  max-width: min(100%, 420px);
+  max-height: 300px;
+  margin-top: 8px;
+  border-radius: 9px;
+}
+
+.bid-thread-empty {
+  margin: 0;
+  color: #70665e;
+}
+
+.bid-thread-error {
+  margin: 0;
+  color: #9a2d20;
+}
+
+.bid-thread-form {
+  display: grid;
+  gap: 8px;
+}
+
+.bid-thread-form > label:first-child {
+  display: grid;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.bid-thread-form textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #d7cec6;
+  border-radius: 9px;
+  resize: vertical;
+}
+
+.bid-thread-attach input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.bid-thread-attach span,
+.bid-thread-remove,
+.bid-thread-form-actions > button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #d7cec6;
+  border-radius: 8px;
+  background: #fff;
+  color: #33271f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bid-thread-form-actions > button[type="submit"] {
+  border-color: #0d5b78;
+  background: #0d5b78;
+  color: #fff;
+}
+
+.bid-thread-form-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .bid-thread {
+    padding: 10px;
+  }
+
+  .bid-thread-message {
+    max-width: 100%;
+  }
+
+  .bid-thread-form-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
