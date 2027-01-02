@@ -1,0 +1,39 @@
+.listing-share-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.listing-share-actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line, #dfd6cc);
+  border-radius: 999px;
+  background: var(--panel-strong, #fff);
+  color: var(--text, #29231f);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.listing-share-actions button:hover {
+  border-color: var(--accent, #a94c16);
+}
+
+.listing-share-actions small {
+  flex-basis: 100%;
+  color: var(--text-soft, #75685d);
+  font-size: 0.72rem;
+}
+
+.listing-share-actions.compact {
+  flex-wrap: nowrap;
+}
+
+.listing-share-actions.compact button {
+  min-height: 32px;
+  padding: 0 10px;
+}

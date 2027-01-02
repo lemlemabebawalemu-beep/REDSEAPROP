@@ -1,0 +1,134 @@
+.purchase-receipt-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(25, 18, 12, 0.72);
+}
+
+.purchase-receipt-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 100%);
+  height: min(850px, calc(100vh - 36px));
+  overflow: hidden;
+  border: 1px solid #eadfd4;
+  border-radius: 18px;
+  background: #fff;
+  color: #281d14;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+.purchase-receipt-header,
+.purchase-receipt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.purchase-receipt-header {
+  border-bottom: 1px solid #eadfd4;
+}
+
+.purchase-receipt-header span {
+  color: #a64b13;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.purchase-receipt-header h2 {
+  margin: 3px 0 0;
+  font-size: 1.25rem;
+}
+
+.purchase-receipt-close {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f7f2ed;
+  color: #4a3525;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.purchase-receipt-content {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  background: #f4f1ed;
+}
+
+.purchase-receipt-content > p {
+  margin: 16px;
+  color: #75685d;
+}
+
+.purchase-receipt-content > .purchase-receipt-error {
+  color: #a32921;
+}
+
+.purchase-receipt-preview {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.purchase-receipt-actions {
+  justify-content: flex-end;
+  border-top: 1px solid #eadfd4;
+}
+
+.purchase-receipt-cancel,
+.purchase-receipt-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #d9cbbd;
+  border-radius: 9px;
+  background: #fff;
+  color: #493426;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.purchase-receipt-download {
+  border-color: #a64b13;
+  background: #a64b13;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .purchase-receipt-backdrop {
+    padding: 8px;
+  }
+
+  .purchase-receipt-dialog {
+    height: calc(100vh - 16px);
+    border-radius: 12px;
+  }
+
+  .purchase-receipt-header,
+  .purchase-receipt-actions {
+    padding: 12px;
+  }
+
+  .purchase-receipt-actions {
+    flex-direction: column-reverse;
+  }
+
+  .purchase-receipt-actions > * {
+    width: 100%;
+  }
+}
